@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIRA Clinic | Your Health. Our Priority</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.5;
+        }
+
+        /* Header / Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgb(61, 73, 126);
+            border-bottom: 1px solid #eef2f6;
+            padding: 16px 5%;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 2.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li:first-child {
+            margin-right: auto;
+        }
+
+        nav ul li img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1rem;
+            transition: 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        nav ul li a:hover {
+            color: #1f6e8c;
+        }
+
+        /* Main Section / Hero */
+        main {
+            background: linear-gradient(120deg, #f8fbfe 0%, #ffffff 100%);
+            padding: 60px 5% 50px;
+        }
+
+        main h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #0b2b3b;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        main h3 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #1f6e8c;
+            margin-bottom: 1.2rem;
+        }
+
+        main p {
+            font-size: 1.05rem;
+            color: #4a627a;
+            line-height: 1.6;
+            max-width: 90%;
+        }
+
+        main button {
+            background: #1f6e8c;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(31, 110, 140, 0.2);
+        }
+
+        main button:hover {
+            background: #0e5a74;
+            transform: translateY(-2px);
+        }
+
+        /* Cards Section Container */
+        .cards-container {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 5%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .card {
+            background: #247247;
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            text-align: center;
+            flex: 1;
+            min-width: 260px;
+            border: 1px solid #ecf3f8;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+            transition: all 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #346574;
+            box-shadow: 0 20px 30px -12px rgba(31, 110, 140, 0.12);
+        }
+
+        .card img {
+            height: 70px;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #52677f;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(130deg, #e2f0f5 0%, #ffffff 80%);
+            padding: 60px 5%;
+            text-align: center;
+            margin: 0;
+        }
+
+        .cta-card {
+            background: white;
+            max-width: 700px;
+            margin: 0 auto;
+            border-radius: 48px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0b2b3b;
+            margin-bottom: 1rem;
+        }
+
+        .cta-card p {
+            font-size: 1rem;
+            color: #4f6f8f;
+            margin-bottom: 2rem;
+        }
+
+        .cta-card button {
+            background: #1f6e8c;
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cta-card button:hover {
+            background: #0e5a74;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #0c2a38;
+            color: #cbdde6;
+            text-align: center;
+            padding: 40px 5% 30px;
+            margin-top: 0;
+        }
+
+        footer p:first-child {
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        footer p:last-child {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+            nav ul li:first-child {
+                margin-right: 0;
+                width: 100%;
+                text-align: center;
+            }
+            main h1 {
+                font-size: 2.3rem;
+            }
+            main p {
+                max-width: 100%;
+            }
+            .card {
+                min-width: 100%;
+            }
+            .cta-card {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            main button {
+                width: 100%;
+            }
+            .cta-card button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <ul class="list">
+                <li><img src="LOGO.png" alt="KIRA Clinic Logo" height="200" width="200"></li>
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">SERVICES</a></li>
+                <li><a href="#">BOOK APPOINTMENT</a></li>
+                <li><a href="#">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Section / Hero -->
+    <main>
+        <h1>Welcome to KIRA Clinic</h1>
+        <h3>Your Health. Our Priority</h3>
+        <p>Located in Nyagatare District, we provide essential healthcare services including illness treatment, laboratory testing, and vaccinations. Our team of dedicated professionals uses advanced medical knowledge to ensure quality care for every patient.</p>
+        <button onclick="location.href='contact.html'">BOOK APPOINTMENT</button>
+    </main>
+
+    <!-- Cards Section (Treatment, Laboratory, Vaccination) -->
+    <div class="cards-container">
+        <div class="card">
+            <img src="tret" alt="Treatment Icon" height="100" width="100">
+            <h2>TREATMENT</h2>
+            <p>Expert medical care for various illnesses and health conditions. Our experienced doctors provide personalized treatment plans.</p>
+        </div>
+        <div class="card">
+            <img src="lab" alt="Laboratory Icon" height="100" width="100">
+            <h2>LABORATORY</h2>
+            <p>State-of-the-art laboratory services for accurate diagnostics. Fast and reliable test results to support your health decisions.</p>
+        </div>
+        <div class="card">
+            <img src="vacc" alt="Vaccination Icon" height="100" width="100">
+            <h2>VACCINATION</h2>
+            <p>Comprehensive vaccination programs for all ages. Protect yourself and your family with our immunization services.</p>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <div class="cta-card">
+            <h2>Ready to Take Care of Your Health?</h2>
+            <p>Book an appointment with our healthcare professionals today</p>
+            <button onclick="alert('Contact us: +91 98765 43210 | hello@kiraclinic.com')">CONTACT US</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Providing Quality Healthcare in Nayagarh District</p>
+        <p>© 2026 KIRA Clinic. All rights reserved.</p>
+    </footer>
+</body>
+</html>
