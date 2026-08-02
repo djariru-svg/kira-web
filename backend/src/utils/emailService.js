@@ -174,7 +174,7 @@ const sendContactReply = async (contactMessage, replyMessage) => {
             <p style="color: #666; font-size: 12px; margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
               <strong>📞 Contact:</strong> +250 788 123 456<br>
               <strong>📍 Location:</strong> Nyagatare District, Rwanda<br>
-              <strong>🕒 Hours:</strong> Monday - Friday: 8:00 AM - 5:00 PM
+              <strong>🕐 Hours:</strong> Monday - Friday: 8:00 AM - 5:00 PM
             </p>
           </div>
         </div>
