@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIRA Clinic - Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 20px 0;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .header-subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .user-info {
+      font-size: 14px;
+      padding: 10px 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+    }
+
+    .logout-btn {
+      background: #ef4444;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #dc2626;
+    }
+
+    /* Login Page */
+    .login-container {
+      display: flex;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .login-box h1 {
+      font-family: 'Poppins', sans-serif;
+      color: #10b981;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .login-box p {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Dashboard */
+    .dashboard {
+      display: none;
+    }
+
+    .dashboard.active {
+      display: block;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .tab {
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: #999;
+      font-size: 14px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .tab.active {
+      color: #10b981;
+      border-bottom-color: #10b981;
+    }
+
+    .tab:hover {
+      color: #059669;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid #10b981;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #999;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-family: 'Poppins', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #10b981;
+    }
+
+    /* Content Area */
+    .content-area {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .content-section {
+      display: none;
+    }
+
+    .content-section.active {
+      display: block;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filters select,
+    .filters input {
+      padding: 8px 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .filters select:focus,
+    .filters input:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+
+    /* Table */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #f9fafb;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      color: #666;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+
+    tr:hover {
+      background: #f9fafb;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-confirmed {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .badge-cancelled {
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .badge-unread {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-read {
+      background: #e5e7eb;
+      color: #4b5563;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #059669;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 8px;
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 15px;
+    }
+
+    .modal-header h2 {
+      font-family: 'Poppins', sans-serif;
+      color: #10b981;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #999;
+    }
+
+    .close-btn:hover {
+      color: #333;
+    }
+
+    .modal-body {
+      margin-bottom: 20px;
+    }
+
+    .modal-body .form-group {
+      margin-bottom: 15px;
+    }
+
+    .modal-body textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 6px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* Alerts */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .alert-success {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid #10b981;
+    }
+
+    .alert-error {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border-left: 4px solid #ef4444;
+    }
+
+    .alert-info {
+      background: #dbeafe;
+      color: #1e40af;
+      border-left: 4px solid #3b82f6;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      gap: 5px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    .pagination button {
+      padding: 8px 12px;
+      border: 1px solid #e5e7eb;
+      background: white;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .pagination button.active {
+      background: #10b981;
+      color: white;
+      border-color: #10b981;
+    }
+
+    .pagination button:hover {
+      border-color: #10b981;
+      color: #10b981;
+    }
+
+    .pagination button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .filters {
+        flex-direction: column;
+      }
+
+      .filters select,
+      .filters input {
+        width: 100%;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      .modal-content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginPage" class="login-container">
+  <div class="login-box">
+    <h1>KIRA Clinic</h1>
+    <p>Admin Dashboard</p>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <button type="submit" class="login-btn">Login</button>
+      <div id="loginError"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard" class="dashboard">
+  <div class="header">
+    <div class="header-content">
+      <div>
+        <h1>KIRA Clinic</h1>
+        <p class="header-subtitle">Admin Dashboard</p>
+      </div>
+      <div class="header-actions">
+        <div class="user-info" id="userInfo"></div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Stats -->
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('appointments')">📅 Appointments</button>
+      <button class="tab" onclick="switchTab('messages')">💬 Messages</button>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area">
+      <!-- Appointments Section -->
+      <div id="appointmentsSection" class="content-section active">
+        <h2 style="margin-bottom: 20px; color: #10b981; font-family: 'Poppins', sans-serif;">Manage Appointments</h2>
+        <div class="filters">
+          <select id="statusFilter" onchange="loadAppointments()">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <input type="date" id="dateFilter" onchange="loadAppointments()" placeholder="Filter by date">
+        </div>
+        <div class="table-responsive">
+          <table id="appointmentsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentsBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="appointmentsPagination"></div>
+      </div>
+
+      <!-- Messages Section -->
+      <div id="messagesSection" class="content-section">
+        <h2 style="margin-bottom: 20px; color: #10b981; font-family: 'Poppins', sans-serif;">Contact Messages</h2>
+        <div class="filters">
+          <select id="messageFilter" onchange="loadMessages()">
+            <option value="">All Messages</option>
+            <option value="false">Unread</option>
+            <option value="true">Read</option>
+          </select>
+        </div>
+        <div class="table-responsive">
+          <table id="messagesTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="messagesBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="messagesPagination"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modals -->
+<!-- Update Status Modal -->
+<div id="statusModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Update Appointment Status</h2>
+      <button class="close-btn" onclick="closeModal('statusModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="newStatus">New Status</label>
+        <select id="newStatus" style="width: 100%; padding: 8px; border: 2px solid #e5e7eb; border-radius: 6px;">
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('statusModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="updateStatus()">Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reply Modal -->
+<div id="replyModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Reply to Message</h2>
+      <button class="close-btn" onclick="closeModal('replyModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="messagePreview" style="background: #f9fafb; padding: 15px; border-radius: 6px; margin-bottom: 15px; border-left: 4px solid #10b981;">
+        <p id="previewText" style="margin: 0; font-size: 13px; color: #666;"></p>
+      </div>
+      <div class="form-group">
+        <label for="replyText">Your Reply</label>
+        <textarea id="replyText" placeholder="Type your reply here..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('replyModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="sendReply()">Send Reply</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_BASE = window.location.hostname === 'localhost' 
+    ? 'http://localhost:3000/api'
+    : 'https://your-api-domain.com/api'; // Update with your production API URL
+
+  let token = localStorage.getItem('adminToken');
+  let currentPage = {
+    appointments: 1,
+    messages: 1
+  };
+  let selectedAppointmentId = null;
+  let selectedMessageId = null;
+
+  // Login
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const errorDiv = document.getElementById('loginError');
+
+    try {
+      errorDiv.innerHTML = '';
+      const response = await fetch(`${API_BASE}/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        token = data.token;
+        localStorage.setItem('adminToken', token);
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('dashboard').classList.add('active');
+        document.getElementById('userInfo').textContent = `Welcome, ${data.admin.username}!`;
+        loadDashboard();
+      } else {
+        errorDiv.innerHTML = `<div class="alert alert-error" style="margin-top: 15px;">${data.message}</div>`;
+      }
+    } catch (error) {
+      errorDiv.innerHTML = `<div class="alert alert-error" style="margin-top: 15px;">Login failed. Please check your credentials.</div>`;
+    }
+  });
+
+  // Load Dashboard
+  async function loadDashboard() {
+    try {
+      const response = await fetch(`${API_BASE}/admin/stats`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        const stats = data.data;
+        document.getElementById('statsGrid').innerHTML = `
+          <div class="stat-card">
+            <div class="stat-label">Total Appointments</div>
+            <div class="stat-value">${stats.appointments.total}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value">${stats.appointments.pending}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Confirmed</div>
+            <div class="stat-value">${stats.appointments.confirmed}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">This Month</div>
+            <div class="stat-value">${stats.appointments.thisMonth}</div>
+          </div>
+          <div class="stat-card" style="border-top-color: #3b82f6;">
+            <div class="stat-label">Total Messages</div>
+            <div class="stat-value" style="color: #3b82f6;">${stats.messages.total}</div>
+          </div>
+          <div class="stat-card" style="border-top-color: #f59e0b;">
+            <div class="stat-label">Unread Messages</div>
+            <div class="stat-value" style="color: #f59e0b;">${stats.messages.unread}</div>
+          </div>
+        `;
+      }
+    } catch (error) {
+      console.error('Error loading stats:', error);
+    }
+
+    loadAppointments();
+    loadMessages();
+  }
+
+  // Load Appointments
+  async function loadAppointments(page = 1) {
+    currentPage.appointments = page;
+    const status = document.getElementById('statusFilter').value;
+    const date = document.getElementById('dateFilter').value;
+    let url = `${API_BASE}/admin/appointments?page=${page}&limit=10`;
+    if (status) url += `&status=${status}`;
+    if (date) url += `&date=${date}`;
+
+    try {
+      const response = await fetch(url, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        const tbody = document.getElementById('appointmentsBody');
+        tbody.innerHTML = data.data.map(apt => `
+          <tr>
+            <td>#${apt.id}</td>
+            <td>${apt.full_name}</td>
+            <td>${apt.email}</td>
+            <td>${apt.phone}</td>
+            <td>${new Date(apt.preferred_date).toLocaleDateString()}</td>
+            <td>${apt.preferred_time}</td>
+            <td>${apt.service}</td>
+            <td><span class="badge badge-${apt.status}">${apt.status.toUpperCase()}</span></td>
+            <td>
+              <button class="btn btn-primary" onclick="openStatusModal(${apt.id})">Update</button>
+            </td>
+          </tr>
+        `).join('');
+
+        // Pagination
+        const pagination = document.getElementById('appointmentsPagination');
+        let paginationHTML = '';
+        for (let i = 1; i <= data.pagination.pages; i++) {
+          paginationHTML += `<button ${i === page ? 'class="active"' : ''} onclick="loadAppointments(${i})">${i}</button>`;
+        }
+        pagination.innerHTML = paginationHTML;
+      }
+    } catch (error) {
+      console.error('Error loading appointments:', error);
+    }
+  }
+
+  // Load Messages
+  async function loadMessages(page = 1) {
+    currentPage.messages = page;
+    const isRead = document.getElementById('messageFilter').value;
+    let url = `${API_BASE}/admin/messages?page=${page}&limit=10`;
+    if (isRead !== '') url += `&is_read=${isRead}`;
+
+    try {
+      const response = await fetch(url, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        const tbody = document.getElementById('messagesBody');
+        tbody.innerHTML = data.data.map(msg => `
+          <tr>
+            <td>#${msg.id}</td>
+            <td>${msg.full_name}</td>
+            <td>${msg.email}</td>
+            <td>${msg.phone}</td>
+            <td>${msg.message.substring(0, 50)}...</td>
+            <td><span class="badge ${msg.is_read ? 'badge-read' : 'badge-unread'}">${msg.is_read ? 'Read' : 'Unread'}</span></td>
+            <td>${new Date(msg.created_at).toLocaleDateString()}</td>
+            <td>
+              <button class="btn btn-primary" onclick="openReplyModal(${msg.id}, '${msg.message.replace(/'/g, "\\'")}')">Reply</button>
+            </td>
+          </tr>
+        `).join('');
+
+        // Pagination
+        const pagination = document.getElementById('messagesPagination');
+        let paginationHTML = '';
+        for (let i = 1; i <= data.pagination.pages; i++) {
+          paginationHTML += `<button ${i === page ? 'class="active"' : ''} onclick="loadMessages(${i})">${i}</button>`;
+        }
+        pagination.innerHTML = paginationHTML;
+      }
+    } catch (error) {
+      console.error('Error loading messages:', error);
+    }
+  }
+
+  // Tab Switching
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById(tab === 'appointments' ? 'appointmentsSection' : 'messagesSection').classList.add('active');
+  }
+
+  // Modals
+  function openStatusModal(appointmentId) {
+    selectedAppointmentId = appointmentId;
+    document.getElementById('statusModal').classList.add('active');
+  }
+
+  function openReplyModal(messageId, messageText) {
+    selectedMessageId = messageId;
+    document.getElementById('previewText').textContent = messageText;
+    document.getElementById('replyModal').classList.add('active');
+  }
+
+  function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('active');
+  }
+
+  async function updateStatus() {
+    const status = document.getElementById('newStatus').value;
+    try {
+      const response = await fetch(`${API_BASE}/admin/appointments/${selectedAppointmentId}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ status })
+      });
+      const data = await response.json();
+      if (data.success) {
+        closeModal('statusModal');
+        loadAppointments(currentPage.appointments);
+        alert('Appointment status updated and email notification sent!');
+      }
+    } catch (error) {
+      alert('Error updating status');
+    }
+  }
+
+  async function sendReply() {
+    const reply = document.getElementById('replyText').value;
+    if (!reply.trim()) {
+      alert('Please enter a reply');
+      return;
+    }
+    try {
+      const response = await fetch(`${API_BASE}/admin/messages/${selectedMessageId}/reply`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ reply })
+      });
+      const data = await response.json();
+      if (data.success) {
+        closeModal('replyModal');
+        loadMessages(currentPage.messages);
+        alert('Reply sent to patient!');
+      }
+    } catch (error) {
+      alert('Error sending reply');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('adminToken');
+    token = null;
+    document.getElementById('dashboard').classList.remove('active');
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('loginForm').reset();
+  }
+
+  // Check if already logged in
+  if (token) {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('dashboard').classList.add('active');
+    document.getElementById('userInfo').textContent = 'Welcome back!';
+    loadDashboard();
+  }
+</script>
+
+</body>
+</html>
