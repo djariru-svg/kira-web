@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIRA Clinic - Healthcare Excellence in Nyagatare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-light: #d1fae5;
+      --secondary: #f59e0b;
+      --danger: #ef4444;
+      --success: #10b981;
+      --dark: #1f2937;
+      --gray: #6b7280;
+      --light-gray: #f3f4f6;
+      --white: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      background: #f9fafb;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    h1 { font-size: 48px; }
+    h2 { font-size: 36px; }
+    h3 { font-size: 28px; }
+    h4 { font-size: 22px; }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .logo i {
+      font-size: 32px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transform: translate(50%, -50%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transform: translate(-50%, 50%);
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      opacity: 0.95;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      text-align: center;
+      font-size: 150px;
+      opacity: 0.9;
+    }
+
+    /* Features Section */
+    .features {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+
+    .section-title p {
+      font-size: 18px;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 12px;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+    }
+
+    .feature-icon {
+      font-size: 48px;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+
+    .feature-card p {
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 80px 0;
+      background: var(--light-gray);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-icon {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      padding: 40px;
+      text-align: center;
+      font-size: 48px;
+      color: white;
+    }
+
+    .service-content {
+      padding: 25px;
+    }
+
+    .service-content h3 {
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+
+    .service-content p {
+      color: var(--gray);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .service-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: gap 0.3s;
+    }
+
+    .service-link:hover {
+      gap: 12px;
+    }
+
+    /* CTA Section */
+    .cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta h2 {
+      margin-bottom: 20px;
+      font-size: 42px;
+    }
+
+    .cta p {
+      font-size: 18px;
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .modal-header h2 {
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--gray);
+      transition: color 0.3s;
+    }
+
+    .close-btn:hover {
+      color: var(--dark);
+    }
+
+    /* Alerts */
+    .alert {
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .alert-success {
+      background: var(--primary-light);
+      color: #065f46;
+      border-left-color: var(--primary);
+    }
+
+    .alert-error {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border-left-color: var(--danger);
+    }
+
+    .alert-info {
+      background: #dbeafe;
+      color: #1e40af;
+      border-left-color: #3b82f6;
+    }
+
+    .alert i {
+      font-size: 18px;
+    }
+
+    /* About Section */
+    .about {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+
+    .about-text p {
+      color: var(--gray);
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .about-image {
+      text-align: center;
+      font-size: 120px;
+      opacity: 0.8;
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 80px 0;
+      background: var(--light-gray);
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 20px;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .contact-details h3 {
+      margin-bottom: 5px;
+      color: var(--dark);
+    }
+
+    .contact-details p {
+      color: var(--gray);
+      margin: 0;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-form h3 {
+      margin-bottom: 25px;
+      color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 60px 0 20px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-section a {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #374151;
+      padding-top: 20px;
+      text-align: center;
+      color: #9ca3af;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+
+    .social-link:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        gap: 15px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .about-content,
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 60px 0;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .features-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-content {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <div class="logo">
+          <i class="fas fa-hospital"></i>
+          <span>KIRA Clinic</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#" class="btn btn-primary" onclick="openModal('appointmentModal'); return false;">Book Appointment</a></li>
+        </ul>
+        <button class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div>
+          <h1>Your Health is Our Priority</h1>
+          <p>Experience world-class healthcare services at KIRA Clinic. We're committed to providing the best medical care in Nyagatare District, Rwanda.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="openModal('appointmentModal')">
+              <i class="fas fa-calendar-check"></i>
+              Book Appointment
+            </button>
+            <button class="btn btn-secondary" onclick="openModal('contactModal')">
+              <i class="fas fa-envelope"></i>
+              Contact Us
+            </button>
+          </div>
+        </div>
+        <div class="hero-image">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-image">
+          <i class="fas fa-clinic-medical"></i>
+        </div>
+        <div class="about-text">
+          <h2>About KIRA Clinic</h2>
+          <p>KIRA Clinic is a leading healthcare provider in Nyagatare District, committed to delivering exceptional medical services with compassion and professionalism.</p>
+          <p>Our team of experienced healthcare professionals is dedicated to ensuring your well-being and health. We use modern medical equipment and follow international standards in all our treatments and services.</p>
+          <p>Whether you need a general checkup, specialist treatment, laboratory tests, or vaccinations, we're here to help you achieve optimal health.</p>
+          <button class="btn btn-primary">
+            <i class="fas fa-stethoscope"></i>
+            Learn More
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Choose KIRA Clinic?</h2>
+        <p>We provide comprehensive healthcare services with a focus on your comfort and recovery</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+          <h3>Expert Doctors</h3>
+          <p>Our team of experienced medical professionals is dedicated to providing the best care for you and your family.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-flask"></i></div>
+          <h3>Modern Lab</h3>
+          <p>State-of-the-art laboratory facilities for accurate and quick diagnostic tests.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-clock"></i></div>
+          <h3>24/7 Available</h3>
+          <p>Round-the-clock services ensuring you get medical help whenever you need it.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Confidential</h3>
+          <p>Your privacy and medical information are protected with the highest standards of confidentiality.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div>
+          <h3>Compassionate Care</h3>
+          <p>We treat every patient with empathy and respect, understanding your healthcare needs.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Quick Service</h3>
+          <p>Efficient and streamlined processes to minimize wait times and get you treated quickly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Comprehensive healthcare services tailored to meet all your medical needs</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-stethoscope"></i>
+          </div>
+          <div class="service-content">
+            <h3>General Checkup</h3>
+            <p>Comprehensive health screening and routine medical examinations to maintain your wellness.</p>
+            <a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-flask-vial"></i>
+          </div>
+          <div class="service-content">
+            <h3>Laboratory Test</h3>
+            <p>Advanced laboratory services including blood tests, imaging, and diagnostic procedures.</p>
+            <a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-syringe"></i>
+          </div>
+          <div class="service-content">
+            <h3>Vaccination</h3>
+            <p>Complete vaccination programs for adults and children to protect against preventable diseases.</p>
+            <a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-pills"></i>
+          </div>
+          <div class="service-content">
+            <h3>Treatment</h3>
+            <p>Professional medical treatment for various conditions with personalized care plans.</p>
+            <a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-child"></i>
+          </div>
+          <div class="service-content">
+            <h3>Pediatrics</h3>
+            <p>Specialized care for children's health from infancy through adolescence.</p>
+            <a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <div class="service-content">
+            <h3>Cardiology</h3>
+            <p>Comprehensive heart and cardiovascular disease diagnosis and treatment services.</p>
+            <a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Get In Touch</h2>
+        <p>We're here to help. Reach out to us for any inquiries or appointment requests</p>
+      </div>
+      <div class="contact-container">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Location</h3>
+              <p>Nyagatare District, Rwanda<br>East of Rwanda</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Phone</h3>
+              <p>+250 788 123 456<br>+250 788 654 321</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Email</h3>
+              <p>info@kiraclinic.rw<br>appointments@kiraclinic.rw</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Hours</h3>
+              <p>Mon - Fri: 8:00 AM - 5:00 PM<br>Sat - Sun: 9:00 AM - 3:00 PM</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3><i class="fas fa-paper-plane"></i> Send us a Message</h3>
+          <form id="quickContactForm">
+            <div class="form-group">
+              <label for="msgName">Your Name <span class="required">*</span></label>
+              <input type="text" id="msgName" name="full_name" required>
+            </div>
+            <div class="form-group">
+              <label for="msgEmail">Email <span class="required">*</span></label>
+              <input type="email" id="msgEmail" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="msgPhone">Phone <span class="required">*</span></label>
+              <input type="tel" id="msgPhone" name="phone" required>
+            </div>
+            <div class="form-group">
+              <label for="msgText">Message <span class="required">*</span></label>
+              <textarea id="msgText" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fas fa-send"></i> Send Message
+            </button>
+            <div id="quickContactMessage"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container">
+      <h2>Ready to Prioritize Your Health?</h2>
+      <p>Book your appointment today and experience professional healthcare at KIRA Clinic</p>
+      <button class="btn btn-secondary" onclick="openModal('appointmentModal')">
+        <i class="fas fa-calendar-plus"></i> Book Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>KIRA Clinic</h3>
+          <p>Providing excellent healthcare services in Nyagatare District with compassion and professionalism.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="#">General Checkup</a></li>
+            <li><a href="#">Laboratory Tests</a></li>
+            <li><a href="#">Vaccination</a></li>
+            <li><a href="#">Treatment</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i> Nyagatare, Rwanda</li>
+            <li><i class="fas fa-phone"></i> +250 788 123 456</li>
+            <li><i class="fas fa-envelope"></i> info@kiraclinic.rw</li>
+            <li><i class="fas fa-clock"></i> Open 24/7</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 KIRA Clinic. All rights reserved. | Nyagatare District, Rwanda</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Appointment Modal -->
+  <div id="appointmentModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-calendar-check"></i> Book an Appointment</h2>
+        <button class="close-btn" onclick="closeModal('appointmentModal')">&times;</button>
+      </div>
+      <form id="appointmentForm">
+        <div class="form-group">
+          <label for="aptName">Full Name <span class="required">*</span></label>
+          <input type="text" id="aptName" name="full_name" required>
+        </div>
+        <div class="form-group">
+          <label for="aptEmail">Email Address <span class="required">*</span></label>
+          <input type="email" id="aptEmail" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="aptPhone">Phone Number <span class="required">*</span></label>
+          <input type="tel" id="aptPhone" name="phone" required>
+        </div>
+        <div class="form-group">
+          <label for="aptDate">Preferred Date <span class="required">*</span></label>
+          <input type="date" id="aptDate" name="preferred_date" required>
+        </div>
+        <div class="form-group">
+          <label for="aptTime">Preferred Time <span class="required">*</span></label>
+          <input type="time" id="aptTime" name="preferred_time" required>
+        </div>
+        <div class="form-group">
+          <label for="aptService">Service Required <span class="required">*</span></label>
+          <select id="aptService" name="service" required>
+            <option value="">Select a service</option>
+            <option value="General Checkup">General Checkup</option>
+            <option value="Laboratory Test">Laboratory Test</option>
+            <option value="Vaccination">Vaccination</option>
+            <option value="Treatment">Treatment</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="aptNotes">Additional Notes</label>
+          <textarea id="aptNotes" name="notes" placeholder="Any additional information..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-check"></i> Book Appointment
+        </button>
+        <div id="appointmentMessage"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+        <button class="close-btn" onclick="closeModal('contactModal')">&times;</button>
+      </div>
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="ctName">Full Name <span class="required">*</span></label>
+          <input type="text" id="ctName" name="full_name" required>
+        </div>
+        <div class="form-group">
+          <label for="ctEmail">Email Address <span class="required">*</span></label>
+          <input type="email" id="ctEmail" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="ctPhone">Phone Number <span class="required">*</span></label>
+          <input type="tel" id="ctPhone" name="phone" required>
+        </div>
+        <div class="form-group">
+          <label for="ctMessage">Message <span class="required">*</span></label>
+          <textarea id="ctMessage" name="message" required placeholder="How can we help you?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-send"></i> Send Message
+        </button>
+        <div id="contactMessage"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // API Configuration
+    const API_URL = 'http://localhost:3000/api';
+    // For production, change to your actual API URL:
+    // const API_URL = 'https://your-api-domain.com/api';
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle?.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when link is clicked
+    navLinks?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Modal Functions
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    // Close modal when clicking outside
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+    });
+
+    // Display message
+    function showMessage(messageDiv, message, type) {
+      const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle';
+      messageDiv.innerHTML = `
+        <div class="alert alert-${type}">
+          <i class="fas fa-${icon}"></i>
+          <div>${message}</div>
+        </div>
+      `;
+    }
+
+    // Appointment Form
+    document.getElementById('appointmentForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const messageDiv = document.getElementById('appointmentMessage');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking...';
+      messageDiv.innerHTML = '';
+
+      try {
+        const formData = {
+          full_name: document.getElementById('aptName').value,
+          email: document.getElementById('aptEmail').value,
+          phone: document.getElementById('aptPhone').value,
+          preferred_date: document.getElementById('aptDate').value,
+          preferred_time: document.getElementById('aptTime').value,
+          service: document.getElementById('aptService').value,
+          notes: document.getElementById('aptNotes').value
+        };
+
+        const response = await fetch(`${API_URL}/appointments`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showMessage(messageDiv, data.message, 'success');
+          document.getElementById('appointmentForm').reset();
+          setTimeout(() => {
+            closeModal('appointmentModal');
+            messageDiv.innerHTML = '';
+          }, 3000);
+        } else {
+          const errorMsg = data.errors?.join('<br>') || data.message;
+          showMessage(messageDiv, errorMsg, 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showMessage(messageDiv, 'Failed to book appointment. Please try again.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    });
+
+    // Contact Form
+    document.getElementById('contactForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const messageDiv = document.getElementById('contactMessage');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      messageDiv.innerHTML = '';
+
+      try {
+        const formData = {
+          full_name: document.getElementById('ctName').value,
+          email: document.getElementById('ctEmail').value,
+          phone: document.getElementById('ctPhone').value,
+          message: document.getElementById('ctMessage').value
+        };
+
+        const response = await fetch(`${API_URL}/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showMessage(messageDiv, data.message, 'success');
+          document.getElementById('contactForm').reset();
+          setTimeout(() => {
+            closeModal('contactModal');
+            messageDiv.innerHTML = '';
+          }, 3000);
+        } else {
+          const errorMsg = data.errors?.join('<br>') || data.message;
+          showMessage(messageDiv, errorMsg, 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showMessage(messageDiv, 'Failed to send message. Please try again.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    });
+
+    // Quick Contact Form in Contact Section
+    document.getElementById('quickContactForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const messageDiv = document.getElementById('quickContactMessage');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      messageDiv.innerHTML = '';
+
+      try {
+        const formData = {
+          full_name: document.getElementById('msgName').value,
+          email: document.getElementById('msgEmail').value,
+          phone: document.getElementById('msgPhone').value,
+          message: document.getElementById('msgText').value
+        };
+
+        const response = await fetch(`${API_URL}/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showMessage(messageDiv, data.message, 'success');
+          document.getElementById('quickContactForm').reset();
+          setTimeout(() => {
+            messageDiv.innerHTML = '';
+          }, 5000);
+        } else {
+          const errorMsg = data.errors?.join('<br>') || data.message;
+          showMessage(messageDiv, errorMsg, 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showMessage(messageDiv, 'Failed to send message. Please try again.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    });
+  </script>
+</body>
+</html>
