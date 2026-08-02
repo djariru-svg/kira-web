@@ -1,5 +1,6 @@
 const { query } = require('../db/connection');
 const logger = require('../utils/logger');
+const emailService = require('../utils/emailService');
 
 const createAppointment = async (req, res, next) => {
   try {
@@ -11,6 +12,21 @@ const createAppointment = async (req, res, next) => {
     );
 
     logger.info(`New appointment created: ID ${result.insertId}`);
+
+    const appointment = {
+      id: result.insertId,
+      full_name,
+      email,
+      phone,
+      preferred_date,
+      preferred_time,
+      service,
+      notes: notes || null,
+      status: 'pending'
+    };
+
+    // Send confirmation email
+    await emailService.sendAppointmentConfirmation(appointment);
 
     res.status(201).json({
       success: true,

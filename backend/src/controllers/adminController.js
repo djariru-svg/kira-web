@@ -2,6 +2,7 @@ const { query } = require('../db/connection');
 const jwt = require('jsonwebtoken');
 const bcryptjs = require('bcryptjs');
 const logger = require('../utils/logger');
+const emailService = require('../utils/emailService');
 
 const login = async (req, res, next) => {
   try {
@@ -123,6 +124,21 @@ const updateAppointmentStatus = async (req, res, next) => {
       });
     }
 
+    // Get appointment details first
+    const appointments = await query(
+      'SELECT * FROM appointments WHERE id = ?',
+      [id]
+    );
+
+    if (appointments.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: 'Appointment not found'
+      });
+    }
+
+    const appointment = appointments[0];
+
     const result = await query(
       'UPDATE appointments SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
       [status, id]
@@ -134,6 +150,9 @@ const updateAppointmentStatus = async (req, res, next) => {
         message: 'Appointment not found'
       });
     }
+
+    // Send status update email
+    await emailService.sendAppointmentStatusUpdate(appointment, status);
 
     logger.info(`Appointment ${id} status updated to: ${status}`);
 
@@ -225,10 +244,117 @@ const markMessageAsRead = async (req, res, next) => {
   }
 };
 
+const replyToMessage = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { reply } = req.body;
+
+    if (!reply || reply.trim().length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Reply message is required'
+      });
+    }
+
+    // Get message details
+    const messages = await query(
+      'SELECT * FROM contact_messages WHERE id = ?',
+      [id]
+    );
+
+    if (messages.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: 'Message not found'
+      });
+    }
+
+    const message = messages[0];
+
+    // Send reply email
+    await emailService.sendContactReply(message, reply);
+
+    // Mark as read
+    await query(
+      'UPDATE contact_messages SET is_read = true, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
+      [id]
+    );
+
+    logger.info(`Reply sent to message ${id}`);
+
+    res.json({
+      success: true,
+      message: 'Reply sent successfully',
+      data: { id }
+    });
+  } catch (error) {
+    logger.error('Error replying to message:', error.message);
+    next(error);
+  }
+};
+
+const getDashboardStats = async (req, res, next) => {
+  try {
+    // Total appointments
+    const totalAppointments = await query(
+      'SELECT COUNT(*) as total FROM appointments'
+    );
+
+    // Pending appointments
+    const pendingAppointments = await query(
+      'SELECT COUNT(*) as total FROM appointments WHERE status = ?',
+      ['pending']
+    );
+
+    // Confirmed appointments
+    const confirmedAppointments = await query(
+      'SELECT COUNT(*) as total FROM appointments WHERE status = ?',
+      ['confirmed']
+    );
+
+    // Unread messages
+    const unreadMessages = await query(
+      'SELECT COUNT(*) as total FROM contact_messages WHERE is_read = ?',
+      [false]
+    );
+
+    // Total messages
+    const totalMessages = await query(
+      'SELECT COUNT(*) as total FROM contact_messages'
+    );
+
+    // Appointments this month
+    const appointmentsThisMonth = await query(
+      'SELECT COUNT(*) as total FROM appointments WHERE MONTH(preferred_date) = MONTH(CURDATE()) AND YEAR(preferred_date) = YEAR(CURDATE())'
+    );
+
+    res.json({
+      success: true,
+      data: {
+        appointments: {
+          total: totalAppointments[0].total,
+          pending: pendingAppointments[0].total,
+          confirmed: confirmedAppointments[0].total,
+          thisMonth: appointmentsThisMonth[0].total
+        },
+        messages: {
+          total: totalMessages[0].total,
+          unread: unreadMessages[0].total
+        }
+      }
+    });
+  } catch (error) {
+    logger.error('Error fetching dashboard stats:', error.message);
+    next(error);
+  }
+};
+
 module.exports = {
   login,
   getAppointments,
   updateAppointmentStatus,
   getMessages,
-  markMessageAsRead
+  markMessageAsRead,
+  replyToMessage,
+  getDashboardStats
 };

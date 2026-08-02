@@ -17,6 +17,13 @@ router.post(
 
 // Protected admin routes - require JWT authentication
 
+// Get dashboard stats
+router.get(
+  '/stats',
+  authenticateAdmin,
+  adminController.getDashboardStats
+);
+
 // Get all appointments (with filters and pagination)
 router.get(
   '/appointments',
@@ -43,6 +50,13 @@ router.patch(
   '/messages/:id/read',
   authenticateAdmin,
   adminController.markMessageAsRead
+);
+
+// Reply to message
+router.post(
+  '/messages/:id/reply',
+  authenticateAdmin,
+  adminController.replyToMessage
 );
 
 module.exports = router;
